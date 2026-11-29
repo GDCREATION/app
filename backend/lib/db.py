@@ -18,7 +18,27 @@ logger = logging.getLogger(__name__)
 
 # One entry per collection: every field a route filters, sorts, or dedupes on. Applied by ensure_indexes() at startup.
 INDEXES: dict[str, list[IndexModel]] = {
-    "status_checks": [IndexModel([("timestamp", DESCENDING)], name="timestamp_desc")],
+    "products": [
+        IndexModel([("id", ASCENDING)], name="id", unique=True),
+        IndexModel([("slug", ASCENDING)], name="slug", unique=True),
+        IndexModel([("category_slug", ASCENDING), ("name", ASCENDING)], name="category_name"),
+        IndexModel([("featured", ASCENDING), ("name", ASCENDING)], name="featured_name"),
+        IndexModel([("popular", ASCENDING), ("name", ASCENDING)], name="popular_name"),
+        IndexModel([("created_at", DESCENDING)], name="created_desc"),
+    ],
+    "categories": [
+        IndexModel([("id", ASCENDING)], name="id", unique=True),
+        IndexModel([("slug", ASCENDING)], name="slug", unique=True),
+        IndexModel([("sort_order", ASCENDING), ("name", ASCENDING)], name="sort_name"),
+    ],
+    "enquiries": [
+        IndexModel([("id", ASCENDING)], name="id", unique=True),
+        IndexModel([("created_at", DESCENDING)], name="created_desc"),
+        IndexModel([("status", ASCENDING), ("created_at", DESCENDING)], name="status_created"),
+    ],
+    "images": [IndexModel([("id", ASCENDING)], name="id", unique=True)],
+    "settings": [IndexModel([("id", ASCENDING)], name="id", unique=True)],
+    "users": [IndexModel([("user_id", ASCENDING)], name="user_id", unique=True)],
 }
 
 

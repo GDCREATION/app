@@ -17,23 +17,39 @@ export class ApiError extends Error {
 }
 
 type JsonBody = unknown;
+type TokenGetter = () => Promise<string | null>;
 
-async function request<T>(method: string, path: string, body?: JsonBody): Promise<T> {
-  // Auth rides the httpOnly session cookie automatically — never add auth headers here.
-  const res = await fetch(`${BASE}${path}`, {
-    method,
-    headers: body === undefined ? undefined : { "Content-Type": "application/json" },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
+// Admin pages register Clerk's getToken() here so protected calls carry a fresh session token.
+let tokenGetter: TokenGetter | null = null;
+export function setAuthTokenGetter(fn: TokenGetter | null) {
+  tokenGetter = fn;
+}
 
+async function authHeaders(): Promise<Record<string, string>> {
+  if (!tokenGetter) return {};
+  const token = await tokenGetter().catch(() => null);
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+async function handle<T>(res: Response): Promise<T> {
   // FastAPI reports request-validation failures as 422 with a {detail: [...]} body.
   if (!res.ok) {
     const errBody = await res.json().catch(() => null);
     throw new ApiError(res.status, errBody);
   }
-
   if (res.status === 204) return undefined as T;
   return (await res.json()) as T;
+}
+
+async function request<T>(method: string, path: string, body?: JsonBody): Promise<T> {
+  const headers: Record<string, string> = { ...(await authHeaders()) };
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const res = await fetch(`${BASE}${path}`, {
+    method,
+    headers,
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  return handle<T>(res);
 }
 
 // The response type is yours to declare: nothing infers across the Python boundary, so a
@@ -44,3 +60,22 @@ export const apiPut = <T>(path: string, body?: JsonBody) => request<T>("PUT", pa
 export const apiPatch = <T>(path: string, body?: JsonBody) =>
   request<T>("PATCH", path, body ?? null);
 export const apiDelete = <T>(path: string) => request<T>("DELETE", path);
+
+export async function apiUpload<T>(path: string, form: FormData): Promise<T> {
+  const res = await fetch(`${BASE}${path}`, { method: "POST", headers: await authHeaders(), body: form });
+  return handle<T>(res);
+}
+
+/** Human-readable message from an ApiError (FastAPI `detail` string or 422 list). */
+export function errorMessage(err: unknown, fallback = "Something went wrong. Please try again."): string {
+  if (err instanceof ApiError) {
+    const detail = (err.body as { detail?: unknown } | null)?.detail;
+    if (typeof detail === "string") return detail;
+    if (Array.isArray(detail) && detail.length) {
+      const first = detail[0] as { loc?: unknown[]; msg?: string };
+      const field = Array.isArray(first.loc) ? String(first.loc[first.loc.length - 1]) : "";
+      return field ? `${field.replace(/_/g, " ")}: ${first.msg}` : (first.msg ?? fallback);
+    }
+  }
+  return fallback;
+}

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /sign-in
+Disallow: /sign-up
+
+Sitemap: https://kumar-pharmacy-3--2yih0xhk.preview.emergentagent.com/sitemap.xml
+Sitemap: https://kumar-pharmacy-3--2yih0xhk.preview.emergentagent.com/api/sitemap.xml

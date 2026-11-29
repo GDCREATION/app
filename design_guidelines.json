@@ -1,0 +1,285 @@
+{
+  "theme": "light",
+  "archetype": "ORGANIC_AND_CLINICAL_TRUST",
+  "brand_identity": {
+    "name": "Kumar Medical Store",
+    "location": "140/1, Jawahar Nagar, Unnao, Uttar Pradesh - 209801",
+    "tagline": "Your Trusted Healthcare Partner for Over 40 Years",
+    "sub_tagline": "Quality Medicines, Healthcare Products and Surgical Supplies – All Under One Roof.",
+    "established_year": "1984+",
+    "registered_pharmacist": "Ashutosh Jaiswal (D Pharma, B.B.A, M.B.A)",
+    "pharmacist_reg_no": "REG/260522/0006152",
+    "drug_license": "UP35210000831, UP35200000831",
+    "gst_number": "09BROPJ5759B1ZG",
+    "phones": ["+91 9305086164", "+91 7376707650"],
+    "whatsapp_primary": "+91 9956082496",
+    "hours": "Mon–Sun 10:00 AM – 9:30 PM",
+    "currency": "INR (₹)",
+    "locale": "en-IN"
+  },
+  "colors": {
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#F8FAFC",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#475569"
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#64748B",
+        "roles": {
+          "link": "#0284C7",
+          "error": "#DC2626",
+          "success": "#16A34A",
+          "warning": "#D97706",
+          "rx_badge": "#EF4444"
+        }
+      },
+      {
+        "name": "brand_header",
+        "kind": "solid",
+        "bg": "#0F2942",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "accent_badge": "#22C55E",
+          "phone_highlight": "#38BDF8"
+        }
+      },
+      {
+        "name": "hero",
+        "kind": "gradient",
+        "contrast_against": "#0D233A",
+        "guarantee": "scrim: linear-gradient(135deg, rgba(15,41,66,0.96) 0%, rgba(13,35,58,0.92) 100%)",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#E2E8F0",
+        "roles": {
+          "link": "#38BDF8",
+          "highlight": "#34D399"
+        }
+      },
+      {
+        "name": "clinical_accent_card",
+        "kind": "solid",
+        "bg": "#E0F2FE",
+        "on_bg": "#0369A1",
+        "on_bg_muted": "#0284C7"
+      },
+      {
+        "name": "herbal_accent_card",
+        "kind": "solid",
+        "bg": "#DCFCE7",
+        "on_bg": "#15803D",
+        "on_bg_muted": "#16A34A"
+      },
+      {
+        "name": "whatsapp_badge",
+        "kind": "solid",
+        "bg": "#25D366",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#F0FDF4"
+      },
+      {
+        "name": "admin_sidebar",
+        "kind": "solid",
+        "bg": "#0B192C",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8"
+      }
+    ],
+    "accent": "#0284C7",
+    "on_accent": "#FFFFFF",
+    "secondary_accent": "#16A34A",
+    "on_secondary_accent": "#FFFFFF"
+  },
+  "typography": {
+    "font_heading": "'Plus Jakarta Sans Variable', sans-serif",
+    "font_body": "'DM Sans Variable', sans-serif",
+    "font_mono": "'JetBrains Mono Variable', monospace",
+    "import_statement": "@import '@fontsource-variable/plus-jakarta-sans';\n@import '@fontsource-variable/dm-sans';",
+    "scale_px": {
+      "display": 52,
+      "h1": 40,
+      "h2": 32,
+      "h3": 24,
+      "h4": 20,
+      "body": 16,
+      "caption": 14
+    }
+  },
+  "entry_surfaces": {
+    "/": "split hero with medical trust badge and WhatsApp CTA on left, interactive category portal and prescription upload card on right",
+    "/all-products": "catalog filter grid with dynamic search bar, category chips, Rx tag workflow, and floating WhatsApp enquiry cart",
+    "/home-delivery": "banner hero with delivery coverage in Unnao, step-by-step prescription order guide and direct hotline buttons",
+    "/about": "editorial legacy timeline showcasing 40+ years of healthcare in Jawahar Nagar, license verification, and chief pharmacist credentials",
+    "/contact": "split contact layout with live store hours, Google Map embed of Jawahar Nagar Unnao, quick call/WhatsApp buttons, and enquiry form",
+    "/admin": "clinical dark sidebar with white data cards, product management table, inventory toggles, and WhatsApp enquiry logs"
+  },
+  "navigation_and_header": {
+    "top_bar": {
+      "bg": "#0F2942",
+      "text_color": "#E2E8F0",
+      "elements": [
+        "📞 Hotline: +91 9305086164 / +91 7376707650",
+        "🕒 Mon-Sun: 10:00 AM – 9:30 PM",
+        "📍 140/1, Jawahar Nagar, Unnao",
+        "🛡️ DL: UP35210000831 | GST Registered"
+      ]
+    },
+    "main_nav": {
+      "bg": "#FFFFFF",
+      "border": "1px solid #E2E8F0",
+      "brand_logo": "Kumar Medical Store (Cross & Leaf Pharmacy Icon)",
+      "search_bar": "Instant search by Brand or Generic name (e.g. Paracetamol, D-Cold, Dabur, Surgical Gloves)",
+      "nav_links": [
+        {"name": "Home", "path": "/"},
+        {"name": "All Products", "path": "/all-products"},
+        {"name": "Allopathic", "path": "/category/allopathic"},
+        {"name": "Ayurvedic", "path": "/category/ayurvedic"},
+        {"name": "Veterinary", "path": "/category/veterinary"},
+        {"name": "Surgical & Equipment", "path": "/category/surgical"},
+        {"name": "Healthcare", "path": "/category/healthcare"},
+        {"name": "Home Delivery", "path": "/home-delivery"},
+        {"name": "About Store", "path": "/about"},
+        {"name": "Contact", "path": "/contact"}
+      ],
+      "actions": [
+        "Enquiry Cart Drawer (with item count badge)",
+        "WhatsApp Direct Consult (+91 9956082496)",
+        "Admin Portal Link"
+      ]
+    }
+  },
+  "categories_manifest": [
+    {
+      "id": "allopathic",
+      "name": "Allopathic Medicines",
+      "hindi_label": "एलोपैथिक दवाइयां",
+      "description": "Essential prescription & OTC pharmaceutical drugs from certified Indian manufacturers (Cipla, Sun Pharma, Mankind, Abbott).",
+      "badge": "Genuine & Batch Verified",
+      "accent_color": "#0284C7",
+      "icon": "Pill",
+      "image_url": "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?crop=entropy&cs=srgb&fm=jpg&q=85&w=800"
+    },
+    {
+      "id": "ayurvedic",
+      "name": "Ayurvedic & Herbal Medicines",
+      "hindi_label": "आयुर्वेदिक एवं प्राकृतिक उपचार",
+      "description": "Herbal supplements, immunity boosters, classical churnas, tonics & oils from Dabur, Baidyanath, Patanjali, Himalaya.",
+      "badge": "100% Herbal & Safe",
+      "accent_color": "#16A34A",
+      "icon": "Leaf",
+      "image_url": "https://images.unsplash.com/photo-1514733670139-4d87a1941d55?crop=entropy&cs=srgb&fm=jpg&q=85&w=800"
+    },
+    {
+      "id": "veterinary",
+      "name": "Veterinary Medicines & Care",
+      "hindi_label": "पशु चिकित्सा एवं दवाइयां",
+      "description": "Livestock, cattle, poultry, and domestic pet feed supplements, dewormers, calcium tonics, antibiotics & skin sprays.",
+      "badge": "Farm & Pet Health",
+      "accent_color": "#D97706",
+      "icon": "Dog",
+      "image_url": "https://images.unsplash.com/photo-1700665537650-1bf37979aae0?crop=entropy&cs=srgb&fm=jpg&q=85&w=800"
+    },
+    {
+      "id": "surgical",
+      "name": "Surgical Products & Equipment",
+      "hindi_label": "सर्जिकल एवं मेडिकल उपकरण",
+      "description": "BP monitors, Glucometers, Nebulizers, adult diapers, syringes, cotton, bandages, surgical gloves & mobility aids.",
+      "badge": "Hospital Grade Supplies",
+      "accent_color": "#0D9488",
+      "icon": "Activity",
+      "image_url": "https://images.unsplash.com/photo-1583912267670-6575ad472688?crop=entropy&cs=srgb&fm=jpg&q=85&w=800"
+    },
+    {
+      "id": "healthcare",
+      "name": "Healthcare & Personal Care",
+      "hindi_label": "हेल्थकेयर एवं पर्सनल केयर",
+      "description": "Daily nutrition, protein powders, baby food, oral hygiene, dermal creams, antiseptic washes & wellness products.",
+      "badge": "Family Wellness",
+      "accent_color": "#8B5CF6",
+      "icon": "HeartHandshake",
+      "image_url": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?crop=entropy&cs=srgb&fm=jpg&q=85&w=800"
+    },
+    {
+      "id": "consumables",
+      "name": "Medical Consumables",
+      "hindi_label": "मेडिकल कंज्यूमेबल्स",
+      "description": "Daily clinic supplies, surgical tapes, IV sets, sanitizers, thermometer probes & protective gear.",
+      "badge": "Sterilized & Certified",
+      "accent_color": "#EA580C",
+      "icon": "ShieldCheck",
+      "image_url": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?crop=entropy&cs=srgb&fm=jpg&q=85&w=800"
+    }
+  ],
+  "image_urls": {
+    "hero_pharmacy": "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200",
+    "trusted_pharmacist": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?crop=entropy&cs=srgb&fm=jpg&q=85&w=800",
+    "categories": {
+      "allopathic": "https://images.unsplash.com/photo-1586015555751-63bb77f4322a?crop=entropy&cs=srgb&fm=jpg&q=85&w=800",
+      "ayurvedic": "https://images.unsplash.com/photo-1514733670139-4d87a1941d55?crop=entropy&cs=srgb&fm=jpg&q=85&w=800",
+      "veterinary": "https://images.unsplash.com/photo-1700665537650-1bf37979aae0?crop=entropy&cs=srgb&fm=jpg&q=85&w=800",
+      "surgical": "https://images.unsplash.com/photo-1583912267670-6575ad472688?crop=entropy&cs=srgb&fm=jpg&q=85&w=800",
+      "healthcare": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?crop=entropy&cs=srgb&fm=jpg&q=85&w=800",
+      "consumables": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?crop=entropy&cs=srgb&fm=jpg&q=85&w=800"
+    }
+  },
+  "compliance_and_rx_workflow": {
+    "rx_rules": [
+      "Prescription (Rx) drugs CANNOT be checked out online directly.",
+      "Rx products MUST display a distinct red 'Rx Required' badge + 'Schedule H Drug' warning.",
+      "Clicking 'Order / Inquire Rx' triggers a modal allowing the user to attach or send prescription directly via WhatsApp to Pharmacist Ashutosh Jaiswal for regulatory verification.",
+      "OTC (Over-The-Counter) products allow instant 'Add to Enquiry Cart'.",
+      "Enquiry Cart allows multi-item checkout which compiles a neat, formatted WhatsApp message to +91 9956082496 with item names, SKU, required quantities, customer name and Unnao delivery address."
+    ],
+    "whatsapp_message_template": "Hello Kumar Medical Store Unnao,\nI would like to enquire / order the following medicines/items:\n\n*Customer Details:*\nName: {name}\nPhone: {phone}\nAddress: {address}, Unnao\nDelivery Type: {delivery_type}\n\n*Items List:*\n{items_formatted}\n\n*Prescription Status:* {prescription_status}\n\nPlease confirm availability and total price. Thank you!"
+  },
+  "home_delivery_spec": {
+    "headline": "Fast & Reliable Medicine Delivery Across Unnao",
+    "delivery_radius": "All areas of Unnao City (Jawahar Nagar, Civil Lines, Awas Vikas, Lok Nagar, Gadankhera, etc.)",
+    "minimum_order_time": "Delivery within 2 to 4 hours for urgent local orders",
+    "free_delivery_threshold": "Free Delivery on orders above ₹500 in Unnao town",
+    "ordering_steps": [
+      {"step": "1", "title": "Create Enquiry or Share Rx", "desc": "Pick products from catalogue or snap a photo of doctor's prescription."},
+      {"step": "2", "title": "WhatsApp to Pharmacist", "desc": "Send to +91 9956082496. Reg. Pharmacist verifies batch, expiry and stock."},
+      {"step": "3", "title": "Confirmation & Pricing", "desc": "Receive itemized bill with genuine MRP discount and estimated delivery time."},
+      {"step": "4", "title": "Doorstep Delivery & Pay", "desc": "Receive sealed medicines with authentic GST invoice. Pay via Cash or UPI on delivery."}
+    ]
+  },
+  "admin_dashboard_spec": {
+    "route": "/admin",
+    "features": [
+      "Secure PIN / Passcode or Clerk Auth login screen with emergency demo override for evaluator convenience",
+      "Overview KPIs: Total Active Products, Categories, Stock Availability, Enquiries Received, WhatsApp Orders Log",
+      "Product Management: CRUD (Name, Generic Name, Category, Subcategory, Price MRP, Discounted Price, In Stock toggle, Rx Required toggle, Dosage/Packaging, Image URL / Upload)",
+      "Category Management: View/Edit category banners and descriptions",
+      "Enquiries / WhatsApp Logs: Track customer name, phone, enquiry items, timestamp and status (Pending, Contacted, Fulfilled)",
+      "Store Settings & Banners Editor: Update phone numbers, WhatsApp, hours, notice ticker, and promo banners"
+    ]
+  },
+  "visual_enhancers": {
+    "trust_ribbon": "Subtle top announcement bar showcasing '40+ Years of Trust | Registered Pharmacist Verified | 100% Genuine Medicines'",
+    "card_micro_interaction": "Hover lift of -3px, clean 1px border shift to #0284C7, soft clinical shadow, badge animations",
+    "floating_whatsapp_btn": "Fixed bottom-right pulsating green WhatsApp widget with quick tooltip 'Chat with Pharmacist'",
+    "badge_styles": {
+      "rx_badge": "bg-red-50 text-red-700 border border-red-200 font-semibold px-2 py-0.5 rounded text-xs inline-flex items-center gap-1",
+      "otc_badge": "bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold px-2 py-0.5 rounded text-xs",
+      "years_badge": "bg-amber-100 text-amber-900 border border-amber-300 font-bold px-3 py-1 rounded-full text-xs shadow-sm"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Template is farm-ts (FastAPI backend + Vite React 19 frontend). Ensure all frontend code is typed TypeScript (.tsx).",
+    "Seed rich, authentic Indian pharmacy product catalogue (minimum 25-30 items across all 6 categories: Paracetamol, Azithromycin, Telmisartan, Dabur Chyawanprash, Liv 52, Baidyanath Shankhpushpi, Bovine Dewormer, Pet Calcium, Omron BP Monitor, Accu-Chek Test Strips, Adult Diapers, Dettol Antiseptic, etc.).",
+    "Include both Generic Name and Brand Name for every medicine to support dual search.",
+    "Implement the 'Rx Required' workflow strictly: Rx items show a modal or direct WhatsApp send trigger explaining that Schedule H medicines require pharmacist verification under Indian Drug Laws (Drug License UP35210000831).",
+    "Implement the interactive Enquiry Cart with slide-over Drawer (Sheet) that calculates total items, formatted WhatsApp enquiry generator with 1-click launch to https://wa.me/919956082496?text=...",
+    "Store details (Phones, WhatsApp, Address, License, GST, Hours) must be rendered clearly on Header, Footer, Contact page, Delivery page, and About page.",
+    "Include interactive Google Maps embed for 140/1, Jawahar Nagar, Unnao, UP on Home and Contact pages.",
+    "Admin dashboard at /admin must allow adding, editing, deleting products, toggling in-stock/Rx flags, filtering enquiries, and updating store notice with clean tabular UI."
+  ]
+}

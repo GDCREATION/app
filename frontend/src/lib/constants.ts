@@ -15,7 +15,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   store_name: "Kumar Medical Store",
   years_of_service: "40+",
   phones: ["9305086164", "7376707650"],
-  whatsapp: "9956082496",
+  whatsapp: "9305086164",
   email: "",
   address: "140/1, Jawahar Nagar, Unnao, Uttar Pradesh, India",
   hours: "Monday to Sunday, 10:00 AM – 9:30 PM",

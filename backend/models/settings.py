@@ -33,7 +33,7 @@ class StoreSettings(BaseModel):
     store_name: str = "Kumar Medical Store"
     years_of_service: str = "40+"
     phones: list[str] = Field(default_factory=lambda: ["9305086164", "7376707650"])
-    whatsapp: str = "9956082496"
+    whatsapp: str = "9305086164"
     email: str = ""
     address: str = "140/1, Jawahar Nagar, Unnao, Uttar Pradesh, India"
     hours: str = "Monday to Sunday, 10:00 AM – 9:30 PM"

@@ -42,7 +42,7 @@ class StoreSettings(BaseModel):
     pharmacist_name: str = "Ashutosh Jaiswal"
     pharmacist_qualification: str = "D Pharma, B.B.A, M.B.A"
     pharmacist_reg: str = "REG/260522/0006152"
-    map_query: str = "140/1 Jawahar Nagar, Unnao, Uttar Pradesh"
+    map_query: str = "GFVM+6F Unnao, Uttar Pradesh"
     hero_headline: str = "Your Trusted Healthcare Partner for Over 40 Years"
     hero_subheadline: str = "Quality Medicines, Healthcare Products and Surgical Supplies – All Under One Roof."
     hero_image: str = U + "photo-1580281657527-47f249e8f4df" + Q

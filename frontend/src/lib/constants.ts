@@ -24,7 +24,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   pharmacist_name: "Ashutosh Jaiswal",
   pharmacist_qualification: "D Pharma, B.B.A, M.B.A",
   pharmacist_reg: "REG/260522/0006152",
-  map_query: "140/1 Jawahar Nagar, Unnao, Uttar Pradesh",
+  map_query: "GFVM+6F Unnao, Uttar Pradesh",
   hero_headline: "Your Trusted Healthcare Partner for Over 40 Years",
   hero_subheadline: "Quality Medicines, Healthcare Products and Surgical Supplies – All Under One Roof.",
   hero_image: img("photo-1580281657527-47f249e8f4df"),

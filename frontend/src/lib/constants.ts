@@ -28,7 +28,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   map_query: "GFVM+6F Unnao, Uttar Pradesh",
   hero_headline: "Your Trusted Healthcare Partner for Over 40 Years",
   hero_subheadline: "Quality Medicines, Healthcare Products and Surgical Supplies – All Under One Roof.",
-  hero_image: img("photo-1580281657527-47f249e8f4df"),
+  hero_image: "https://customer-assets-0z36b82j.emergentagent.net/job_kumar-pharmacy-3--2yih0xhk/artifacts/1fdc09423f3320fd_WhatsApp%20Image%202026-12-17%20at%207.10.59%20PM.jpeg",
   notice:
     "Home delivery available across Unnao · Genuine medicines from licensed distributors · Prescription medicines dispensed only after pharmacist verification",
   delivery_areas: ["Jawahar Nagar", "Civil Lines", "Awas Vikas", "Lok Nagar", "Shuklaganj", "Gadankhera", "Moti Nagar", "Kabir Bagh"],

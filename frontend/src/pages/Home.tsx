@@ -79,7 +79,7 @@ export default function Home() {
 
           <motion.div className="relative lg:col-span-6" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.1 }}>
             <div className="relative overflow-hidden rounded-[2rem] shadow-2xl shadow-sky-900/15 ring-1 ring-slate-900/5">
-              <img src={s.hero_image} alt="Pharmacist at Kumar Medical Store, Unnao" className="aspect-[4/3] w-full object-cover sm:aspect-[5/4]" fetchPriority="high" data-testid="hero-image" />
+              <img src={s.hero_image} alt={`${s.pharmacist_name}, registered pharmacist at Kumar Medical Store, Unnao`} className="aspect-[4/3] w-full object-cover object-[center_22%] sm:aspect-[5/4]" fetchPriority="high" data-testid="hero-image" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy/40 via-transparent to-transparent" />
             </div>
             <div className="absolute -left-4 bottom-8 max-w-[260px] animate-float-slow rounded-2xl border border-white/60 bg-white/85 p-3 shadow-xl backdrop-blur-xl sm:-left-8" data-testid="hero-pharmacist-card">

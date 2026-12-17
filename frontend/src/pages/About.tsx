@@ -57,7 +57,11 @@ export default function About() {
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
           <Reveal className="lg:col-span-2">
             <div className="flex h-full flex-col gap-6 rounded-3xl bg-navy p-8 text-white sm:flex-row sm:items-center sm:p-10" data-testid="about-pharmacist-card">
-              <span className="grid size-24 shrink-0 place-items-center rounded-3xl bg-gradient-to-br from-brand-bright to-herbal-bright"><Stethoscope className="size-10" /></span>
+              {s.pharmacist_photo ? (
+                <img src={s.pharmacist_photo} alt={`Registered pharmacist ${s.pharmacist_name}`} className="size-32 shrink-0 rounded-3xl object-cover object-top ring-4 ring-white/10 sm:size-40" data-testid="about-pharmacist-photo" />
+              ) : (
+                <span className="grid size-24 shrink-0 place-items-center rounded-3xl bg-gradient-to-br from-brand-bright to-herbal-bright"><Stethoscope className="size-10" /></span>
+              )}
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">Registered Pharmacist</p>
                 <h2 className="mt-2 text-3xl font-extrabold">{s.pharmacist_name}</h2>

@@ -82,9 +82,13 @@ export default function Home() {
               <img src={s.hero_image} alt="Pharmacist at Kumar Medical Store, Unnao" className="aspect-[4/3] w-full object-cover sm:aspect-[5/4]" fetchPriority="high" data-testid="hero-image" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy/40 via-transparent to-transparent" />
             </div>
-            <div className="absolute -left-4 bottom-8 max-w-[240px] animate-float-slow rounded-2xl border border-white/60 bg-white/85 p-4 shadow-xl backdrop-blur-xl sm:-left-8" data-testid="hero-pharmacist-card">
+            <div className="absolute -left-4 bottom-8 max-w-[260px] animate-float-slow rounded-2xl border border-white/60 bg-white/85 p-3 shadow-xl backdrop-blur-xl sm:-left-8" data-testid="hero-pharmacist-card">
               <div className="flex items-center gap-3">
-                <span className="grid size-10 place-items-center rounded-xl bg-herbal-soft text-herbal"><Stethoscope className="size-5" /></span>
+                {s.pharmacist_photo ? (
+                  <img src={s.pharmacist_photo} alt={`Pharmacist ${s.pharmacist_name}`} className="size-14 shrink-0 rounded-xl object-cover object-top ring-2 ring-white" data-testid="hero-pharmacist-photo" />
+                ) : (
+                  <span className="grid size-10 place-items-center rounded-xl bg-herbal-soft text-herbal"><Stethoscope className="size-5" /></span>
+                )}
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Registered Pharmacist</p>
                   <p className="font-heading text-sm font-bold text-navy">{s.pharmacist_name}</p>

@@ -122,6 +122,7 @@ function SettingsForm({ initial, section }: { initial: StoreSettings; section: S
               <div><Label>Pharmacist name</Label><Input className="mt-1.5" {...text("pharmacist_name")} /></div>
               <div><Label>Qualification</Label><Input className="mt-1.5" {...text("pharmacist_qualification")} /></div>
               <div><Label>Registration no.</Label><Input className="mt-1.5" {...text("pharmacist_reg")} /></div>
+              <div className="sm:col-span-2"><Label>Pharmacist photo</Label><div className="mt-1.5"><ImageUploader value={f.pharmacist_photo ? [f.pharmacist_photo] : []} onChange={(v) => setF((p) => ({ ...p, pharmacist_photo: v[0] ?? "" }))} max={1} testid="settings-pharmacist-photo" /></div></div>
             </div>
           </div>
         </>

@@ -42,6 +42,7 @@ class StoreSettings(BaseModel):
     pharmacist_name: str = "Ashutosh Jaiswal"
     pharmacist_qualification: str = "D Pharma, B.B.A, M.B.A"
     pharmacist_reg: str = "REG/260522/0006152"
+    pharmacist_photo: str = "https://customer-assets-0z36b82j.emergentagent.net/job_kumar-pharmacy-3--2yih0xhk/artifacts/1fdc09423f3320fd_WhatsApp%20Image%202026-12-17%20at%207.10.59%20PM.jpeg"
     map_query: str = "GFVM+6F Unnao, Uttar Pradesh"
     hero_headline: str = "Your Trusted Healthcare Partner for Over 40 Years"
     hero_subheadline: str = "Quality Medicines, Healthcare Products and Surgical Supplies – All Under One Roof."

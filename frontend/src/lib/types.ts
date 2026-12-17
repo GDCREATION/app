@@ -124,6 +124,7 @@ export interface StoreSettings {
   pharmacist_name: string;
   pharmacist_qualification: string;
   pharmacist_reg: string;
+  pharmacist_photo: string;
   map_query: string;
   hero_headline: string;
   hero_subheadline: string;

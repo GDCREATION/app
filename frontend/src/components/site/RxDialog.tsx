@@ -51,6 +51,15 @@ export function RxDialog({ product, open, onOpenChange }: { product: Product; op
           <li className="flex gap-2"><span className="font-bold text-brand">2.</span> Attach a clear photo of your valid prescription in the chat.</li>
           <li className="flex gap-2"><span className="font-bold text-brand">3.</span> Pharmacist {s.pharmacist_name} (Reg. {s.pharmacist_reg}) verifies it and confirms availability.</li>
         </ol>
+        {s.pharmacist_photo && (
+          <div className="flex items-center gap-3 rounded-xl border border-slate-200 p-3" data-testid="rx-pharmacist">
+            <img src={s.pharmacist_photo} alt={`Pharmacist ${s.pharmacist_name}`} className="size-12 rounded-lg object-cover object-top" />
+            <div className="text-xs text-slate-600">
+              <p className="font-heading text-sm font-bold text-navy">{s.pharmacist_name}</p>
+              <p>{s.pharmacist_qualification} · Reg. {s.pharmacist_reg}</p>
+            </div>
+          </div>
+        )}
         <form onSubmit={submit} className="space-y-3">
           <div className="grid gap-3 sm:grid-cols-2">
             <div>

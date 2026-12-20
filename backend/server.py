@@ -12,9 +12,9 @@ ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
 # MongoDB connection
-from lib.db import client, ensure_indexes
+from lib.db import backfill_quantity, client, ensure_indexes
 from lib.roles import move_retired_roles
-from routers import categories, enquiries, products, site
+from routers import categories, enquiries, imports, products, site
 
 try:  # launched as `backend.server` (the default)
     from backend.clerk_auth import clerk_router
@@ -26,6 +26,7 @@ except ModuleNotFoundError:  # launched from inside backend/ as `server`
 async def lifespan(app: FastAPI):
     app.state.index_task = asyncio.create_task(ensure_indexes())  # background: a big index build must not block boot
     await move_retired_roles()
+    await backfill_quantity()
     yield
     app.state.index_task.cancel()  # stop a build still running before its client closes
     with suppress(asyncio.CancelledError):
@@ -47,6 +48,7 @@ api_router.include_router(products.router)
 api_router.include_router(categories.router)
 api_router.include_router(enquiries.router)
 api_router.include_router(site.router)
+api_router.include_router(imports.router)
 
 app.add_middleware(
     CORSMiddleware,

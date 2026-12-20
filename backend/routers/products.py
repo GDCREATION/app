@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from lib.db import db
 from lib.roles import require_admin
 from lib.text import aware, unique_slug
-from models.catalog import AvailabilityIn, Product, ProductIn
+from models.catalog import Product, ProductIn, QuantityIn
 
 router = APIRouter()
 
@@ -32,7 +32,7 @@ async def list_products(
     query: dict = {}
     if q.strip():
         rx = {"$regex": re.escape(q.strip()), "$options": "i"}
-        query["$or"] = [{"name": rx}, {"generic_name": rx}, {"manufacturer": rx}, {"subcategory": rx}]
+        query["$or"] = [{"name": rx}, {"generic_name": rx}, {"manufacturer": rx}, {"subcategory": rx}, {"product_code": rx}]
     if category:
         query["category_slug"] = category
     if subcategory:
@@ -58,15 +58,22 @@ async def get_product(slug: str):
     return _product(doc)
 
 
-async def _check_category(slug: str) -> None:
-    if not await db.categories.find_one({"slug": slug}, {"_id": 1}):
+async def _check(body: ProductIn, product_id: str | None = None) -> None:
+    if not await db.categories.find_one({"slug": body.category_slug}, {"_id": 1}):
         raise HTTPException(status_code=400, detail="Unknown category")
+    code = body.product_code.strip()
+    if code:
+        query: dict = {"product_code": {"$regex": f"^{re.escape(code)}$", "$options": "i"}}
+        if product_id:
+            query["id"] = {"$ne": product_id}
+        if await db.products.find_one(query, {"_id": 1}):
+            raise HTTPException(status_code=409, detail=f"Another product already uses code {code}")
 
 
 @router.post("/admin/products", response_model=Product, status_code=201)
 async def create_product(body: ProductIn, _: dict = Depends(require_admin)):
-    await _check_category(body.category_slug)
-    product = Product(**body.model_dump(), slug=await unique_slug(db.products, body.name))
+    await _check(body)
+    product = Product(**body.model_dump(), slug=await unique_slug(db.products, body.name), in_stock=body.quantity > 0)
     await db.products.insert_one(product.model_dump())
     return product
 
@@ -76,18 +83,18 @@ async def update_product(product_id: str, body: ProductIn, _: dict = Depends(req
     existing = await db.products.find_one({"id": product_id}, {"_id": 0})
     if not existing:
         raise HTTPException(status_code=404, detail="Product not found")
-    await _check_category(body.category_slug)
+    await _check(body, product_id)
     slug = existing["slug"] if existing["name"] == body.name else await unique_slug(db.products, body.name, product_id)
-    update = {**body.model_dump(), "slug": slug, "updated_at": datetime.now(timezone.utc)}
+    update = {**body.model_dump(), "slug": slug, "in_stock": body.quantity > 0, "updated_at": datetime.now(timezone.utc)}
     await db.products.update_one({"id": product_id}, {"$set": update})
     return _product({**existing, **update})
 
 
-@router.patch("/admin/products/{product_id}/availability", response_model=Product)
-async def set_availability(product_id: str, body: AvailabilityIn, _: dict = Depends(require_admin)):
+@router.patch("/admin/products/{product_id}/quantity", response_model=Product)
+async def set_quantity(product_id: str, body: QuantityIn, _: dict = Depends(require_admin)):
     doc = await db.products.find_one_and_update(
         {"id": product_id},
-        {"$set": {"in_stock": body.in_stock, "updated_at": datetime.now(timezone.utc)}},
+        {"$set": {"quantity": body.quantity, "in_stock": body.quantity > 0, "updated_at": datetime.now(timezone.utc)}},
         projection={"_id": 0}, return_document=True,
     )
     if not doc:

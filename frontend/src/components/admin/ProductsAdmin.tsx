@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Loader2, Pencil, Plus, Search, Star, Trash2 } from "lucide-react";
+import { FileSpreadsheet, Loader2, Pencil, Plus, Search, Star, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { ImageUploader } from "@/components/admin/ImageUploader";
+import { ImportDialog } from "@/components/admin/ImportDialog";
 import { RxBadge } from "@/components/site/ProductCard";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -18,7 +19,7 @@ import { cn } from "@/lib/utils";
 
 const EMPTY: ProductIn = {
   name: "", generic_name: "", manufacturer: "", category_slug: "", subcategory: "", description: "", uses: "",
-  pack_size: "", mrp: null, rx_required: false, in_stock: true, featured: false, popular: false, images: [],
+  pack_size: "", mrp: null, product_code: "", quantity: 0, rx_required: false, featured: false, popular: false, images: [],
 };
 
 function useInvalidateCatalog() {
@@ -38,13 +39,8 @@ export function ProductsAdmin() {
   const { data, isLoading } = useProducts({ q, category: cat === "all" ? "" : cat, limit: 500 });
   const [editing, setEditing] = useState<Product | "new" | null>(null);
   const [deleting, setDeleting] = useState<Product | null>(null);
+  const [importing, setImporting] = useState(false);
   const invalidate = useInvalidateCatalog();
-
-  const toggle = useMutation({
-    mutationFn: (p: Product) => apiPatch<Product>(`/admin/products/${p.id}/availability`, { in_stock: !p.in_stock }),
-    onSuccess: (p) => { invalidate(); toast.success(`${p.name} marked ${p.in_stock ? "in stock" : "out of stock"}`); },
-    onError: (e) => toast.error(errorMessage(e)),
-  });
   const del = useMutation({
     mutationFn: (p: Product) => apiDelete<void>(`/admin/products/${p.id}`),
     onSuccess: () => { invalidate(); toast.success("Product deleted"); setDeleting(null); },
@@ -70,6 +66,9 @@ export function ProductsAdmin() {
             {categories.map((c) => <SelectItem key={c.slug} value={c.slug}>{c.name}</SelectItem>)}
           </SelectContent>
         </Select>
+        <button onClick={() => setImporting(true)} className="flex h-10 items-center justify-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 px-4 text-sm font-semibold text-emerald-800 hover:bg-emerald-100" data-testid="admin-import-excel-button">
+          <FileSpreadsheet className="size-4" /> Import from Excel
+        </button>
         <button onClick={() => setEditing("new")} className="flex h-10 items-center justify-center gap-2 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-navy" data-testid="admin-add-product-button">
           <Plus className="size-4" /> Add Product
         </button>
@@ -77,7 +76,7 @@ export function ProductsAdmin() {
 
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
         <div className="hidden grid-cols-[1fr_140px_100px_90px_130px_96px] gap-4 border-b bg-slate-50 px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-500 md:grid">
-          <span>Product</span><span>Category</span><span>MRP</span><span>Type</span><span>Availability</span><span className="text-right">Actions</span>
+          <span>Product</span><span>Category</span><span>MRP</span><span>Type</span><span>Quantity</span><span className="text-right">Actions</span>
         </div>
         {isLoading && <div className="flex justify-center p-10"><Loader2 className="size-5 animate-spin text-slate-400" /></div>}
         {!isLoading && products.length === 0 && <p className="p-10 text-center text-sm text-slate-500" data-testid="admin-products-empty">No products found.</p>}
@@ -88,17 +87,15 @@ export function ProductsAdmin() {
                 <img src={p.images[0] || PRODUCT_PLACEHOLDER} alt="" className="size-11 shrink-0 rounded-lg object-cover" />
                 <div className="min-w-0">
                   <p className="flex items-center gap-1.5 truncate text-sm font-semibold text-navy">{p.name} {p.featured && <Star className="size-3.5 shrink-0 fill-amber-400 text-amber-400" />}</p>
-                  <p className="truncate text-xs text-slate-500">{p.generic_name}</p>
+                  <p className="truncate text-xs text-slate-500">{p.product_code && <span className="mr-1.5 font-mono text-[10px] text-slate-400">{p.product_code}</span>}{p.generic_name}</p>
                 </div>
               </div>
               <span className="hidden text-sm text-slate-600 md:block">{catName(p.category_slug)}</span>
               <span className="hidden text-sm font-medium text-navy md:block">{formatINR(p.mrp) || "—"}</span>
               <span className="hidden md:block"><RxBadge rx={p.rx_required} /></span>
-              <button onClick={() => toggle.mutate(p)} disabled={toggle.isPending} className={cn("hidden w-fit rounded-full px-3 py-1 text-xs font-semibold transition-colors md:block", p.in_stock ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100" : "bg-slate-100 text-slate-600 hover:bg-slate-200")} data-testid={`admin-product-stock-toggle-${p.slug}`}>
-                {p.in_stock ? "● In stock" : "○ Out of stock"}
-              </button>
-              <div className="flex justify-end gap-1">
-                <button onClick={() => toggle.mutate(p)} className={cn("rounded-full px-2 py-1 text-[10px] font-semibold md:hidden", p.in_stock ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600")} data-testid={`admin-product-stock-toggle-mobile-${p.slug}`}>{p.in_stock ? "In stock" : "Out"}</button>
+              <span className="hidden md:block"><QuantityCell product={p} /></span>
+              <div className="flex items-center justify-end gap-1">
+                <span className="md:hidden"><QuantityCell product={p} compact /></span>
                 <button onClick={() => setEditing(p)} className="rounded-lg p-2 text-slate-500 hover:bg-sky-50 hover:text-brand" aria-label="Edit" data-testid={`admin-product-edit-${p.slug}`}><Pencil className="size-4" /></button>
                 <button onClick={() => setDeleting(p)} className="rounded-lg p-2 text-slate-500 hover:bg-red-50 hover:text-red-600" aria-label="Delete" data-testid={`admin-product-delete-${p.slug}`}><Trash2 className="size-4" /></button>
               </div>
@@ -107,6 +104,7 @@ export function ProductsAdmin() {
         </ul>
       </div>
 
+      {importing && <ImportDialog onClose={() => setImporting(false)} />}
       {editing && <ProductFormDialog product={editing === "new" ? null : editing} categories={categories} onClose={() => setEditing(null)} />}
 
       <Dialog open={!!deleting} onOpenChange={(o) => !o && setDeleting(null)}>
@@ -123,9 +121,39 @@ export function ProductsAdmin() {
   );
 }
 
+function QuantityCell({ product: p, compact }: { product: Product; compact?: boolean }) {
+  const [value, setValue] = useState(String(p.quantity));
+  const [prev, setPrev] = useState(p.quantity);
+  if (prev !== p.quantity) { setPrev(p.quantity); setValue(String(p.quantity)); }
+  const invalidate = useInvalidateCatalog();
+  const save = useMutation({
+    mutationFn: (quantity: number) => apiPatch<Product>(`/admin/products/${p.id}/quantity`, { quantity }),
+    onSuccess: (r) => { invalidate(); toast.success(`${r.name}: ${r.quantity > 0 ? `${r.quantity} in stock` : "out of stock"}`); },
+    onError: (e) => { setValue(String(p.quantity)); toast.error(errorMessage(e)); },
+  });
+  const commit = () => {
+    const n = Number(value);
+    if (value.trim() === "" || !Number.isInteger(n) || n < 0) { setValue(String(p.quantity)); return toast.error("Quantity must be a whole number 0 or more"); }
+    if (n !== p.quantity) save.mutate(n);
+  };
+  const n = Number(value);
+  return (
+    <div className="flex items-center gap-1.5">
+      <input
+        value={value} inputMode="numeric" onChange={(e) => setValue(e.target.value.replace(/[^0-9]/g, ""))}
+        onBlur={commit} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
+        className={cn("h-8 rounded-lg border px-2 text-sm font-semibold outline-none transition-[border-color,box-shadow] focus:border-brand-bright focus:ring-2 focus:ring-sky-100", compact ? "w-14" : "w-20", n > 0 ? "border-emerald-200 text-emerald-800" : "border-slate-200 text-slate-500")}
+        aria-label={`Quantity of ${p.name}`} data-testid={`admin-product-qty-${compact ? "mobile-" : ""}${p.slug}`}
+      />
+      {save.isPending ? <Loader2 className="size-3.5 animate-spin text-slate-400" /> : !compact && <span className={cn("text-[10px] font-semibold", n > 0 ? "text-emerald-600" : "text-slate-400")}>{n > 0 ? "In stock" : "Out"}</span>}
+    </div>
+  );
+}
+
 function ProductFormDialog({ product, categories, onClose }: { product: Product | null; categories: Category[]; onClose: () => void }) {
   const [f, setF] = useState<ProductIn>(() => (product ? { ...EMPTY, ...product } : { ...EMPTY, category_slug: categories[0]?.slug ?? "" }));
   const [mrp, setMrp] = useState(product?.mrp != null ? String(product.mrp) : "");
+  const [qty, setQty] = useState(String(product?.quantity ?? 0));
   const invalidate = useInvalidateCatalog();
   const save = useMutation({
     mutationFn: (body: ProductIn) => (product ? apiPut<Product>(`/admin/products/${product.id}`, body) : apiPost<Product>("/admin/products", body)),
@@ -134,7 +162,7 @@ function ProductFormDialog({ product, categories, onClose }: { product: Product 
   });
 
   const set = <K extends keyof ProductIn>(k: K, v: ProductIn[K]) => setF((p) => ({ ...p, [k]: v }));
-  const text = (k: "name" | "generic_name" | "manufacturer" | "pack_size" | "description" | "uses") => ({ value: f[k], onChange: (e: { target: { value: string } }) => set(k, e.target.value) });
+  const text = (k: "name" | "generic_name" | "manufacturer" | "pack_size" | "description" | "uses" | "product_code") => ({ value: f[k], onChange: (e: { target: { value: string } }) => set(k, e.target.value) });
   const subcats = categories.find((c) => c.slug === f.category_slug)?.subcategories ?? [];
 
   const submit = () => {
@@ -142,12 +170,13 @@ function ProductFormDialog({ product, categories, onClose }: { product: Product 
     if (!f.category_slug) return toast.error("Please choose a category");
     const price = mrp.trim() === "" ? null : Number(mrp);
     if (price !== null && (Number.isNaN(price) || price < 0)) return toast.error("MRP must be a valid number");
-    save.mutate({ ...f, name: f.name.trim(), mrp: price });
+    const quantity = Number(qty);
+    if (qty.trim() === "" || !Number.isInteger(quantity) || quantity < 0) return toast.error("Quantity must be a whole number 0 or more");
+    save.mutate({ ...f, name: f.name.trim(), product_code: f.product_code.trim(), mrp: price, quantity });
   };
 
   const flags: [keyof ProductIn, string, string][] = [
     ["rx_required", "Prescription required (Rx)", "Customers must share a prescription; can't be added to cart"],
-    ["in_stock", "In stock", "Shown as available on the website"],
     ["featured", "Featured", "Shown in “Featured products” on the homepage"],
     ["popular", "Popular", "Shown in “Most enquired” on the homepage"],
   ];
@@ -179,6 +208,8 @@ function ProductFormDialog({ product, categories, onClose }: { product: Product 
           </div>
           <div><Label>Pack size</Label><Input className="mt-1.5" {...text("pack_size")} placeholder="e.g. Strip of 15 tablets" data-testid="product-form-pack" /></div>
           <div><Label>MRP (₹)</Label><Input className="mt-1.5" inputMode="decimal" value={mrp} onChange={(e) => setMrp(e.target.value)} placeholder="Leave blank to hide" data-testid="product-form-mrp" /></div>
+          <div><Label>Quantity in stock *</Label><Input className="mt-1.5" inputMode="numeric" value={qty} onChange={(e) => setQty(e.target.value.replace(/[^0-9]/g, ""))} data-testid="product-form-quantity" /><p className="mt-1 text-[11px] text-slate-500">0 shows “Out of stock” on the website</p></div>
+          <div><Label>Product code (optional)</Label><Input className="mt-1.5" {...text("product_code")} placeholder="e.g. KMS-001" data-testid="product-form-code" /><p className="mt-1 text-[11px] text-slate-500">Used to match rows when importing from Excel</p></div>
           <div className="sm:col-span-2"><Label>Description</Label><Textarea className="mt-1.5" rows={3} {...text("description")} data-testid="product-form-description" /></div>
           <div className="sm:col-span-2"><Label>Commonly used for</Label><Input className="mt-1.5" {...text("uses")} data-testid="product-form-uses" /></div>
           <div className="sm:col-span-2">

@@ -23,6 +23,15 @@ export function RxBadge({ rx, className }: { rx: boolean; className?: string }) 
   );
 }
 
+export function StockLabel({ product: p, className }: { product: Pick<Product, "in_stock" | "quantity" | "slug">; className?: string }) {
+  return (
+    <span className={cn("inline-flex items-center gap-1.5 text-[11px] font-semibold", p.in_stock ? "text-emerald-700" : "text-slate-500", className)} data-testid={`stock-label-${p.slug}`}>
+      <span className={cn("size-1.5 rounded-full", p.in_stock ? "bg-emerald-500" : "bg-slate-400")} />
+      {p.in_stock ? `${p.quantity} in stock` : "Out of stock"}
+    </span>
+  );
+}
+
 export function useAddToCart() {
   const cart = useCart();
   return (p: Product, quantity = 1) => {
@@ -61,7 +70,8 @@ export function ProductCard({ product: p, className }: { product: Product; class
           {p.name}
         </Link>
         <p className="mt-1 line-clamp-1 text-xs text-slate-500">{p.generic_name}</p>
-        <div className="mt-3 flex items-end justify-between gap-2">
+        <StockLabel product={p} className="mt-2" />
+        <div className="mt-2 flex items-end justify-between gap-2">
           <span className="text-xs text-slate-500">{p.pack_size}</span>
           {p.mrp != null && <span className="text-sm font-bold text-navy" data-testid={`product-card-mrp-${p.slug}`}>MRP {formatINR(p.mrp)}</span>}
         </div>

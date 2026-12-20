@@ -25,6 +25,7 @@ INDEXES: dict[str, list[IndexModel]] = {
         IndexModel([("featured", ASCENDING), ("name", ASCENDING)], name="featured_name"),
         IndexModel([("popular", ASCENDING), ("name", ASCENDING)], name="popular_name"),
         IndexModel([("created_at", DESCENDING)], name="created_desc"),
+        IndexModel([("product_code", ASCENDING)], name="product_code"),
     ],
     "categories": [
         IndexModel([("id", ASCENDING)], name="id", unique=True),
@@ -36,6 +37,8 @@ INDEXES: dict[str, list[IndexModel]] = {
         IndexModel([("created_at", DESCENDING)], name="created_desc"),
         IndexModel([("status", ASCENDING), ("created_at", DESCENDING)], name="status_created"),
     ],
+    "import_jobs": [IndexModel([("id", ASCENDING)], name="id", unique=True)],
+    "import_logs": [IndexModel([("created_at", DESCENDING)], name="created_desc")],
     "images": [IndexModel([("id", ASCENDING)], name="id", unique=True)],
     "settings": [IndexModel([("id", ASCENDING)], name="id", unique=True)],
     "users": [IndexModel([("user_id", ASCENDING)], name="user_id", unique=True)],
@@ -49,3 +52,10 @@ async def ensure_indexes() -> None:
                 await db[collection].create_indexes([model])
             except Exception as exc:  # never block boot on an index; the log line names what to fix
                 logger.error("ensure_indexes(%s.%s): %s", collection, model.document["name"], exc)
+
+
+async def backfill_quantity() -> None:
+    """Products from before stock quantities existed: in-stock ones get 25, the rest 0."""
+    await db.products.update_many({"quantity": {"$exists": False}, "in_stock": True}, {"$set": {"quantity": 25}})
+    await db.products.update_many({"quantity": {"$exists": False}}, {"$set": {"quantity": 0, "in_stock": False}})
+    await db.products.update_many({"product_code": {"$exists": False}}, {"$set": {"product_code": ""}})

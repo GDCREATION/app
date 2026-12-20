@@ -27,8 +27,9 @@ export interface ProductIn {
   uses: string;
   pack_size: string;
   mrp: number | null;
+  product_code: string;
+  quantity: number;
   rx_required: boolean;
-  in_stock: boolean;
   featured: boolean;
   popular: boolean;
   images: string[];
@@ -37,6 +38,8 @@ export interface ProductIn {
 export interface Product extends ProductIn {
   id: string;
   slug: string;
+  /** Derived on the server: quantity > 0 */
+  in_stock: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -156,4 +159,39 @@ export interface UsersOut {
 
 export interface RoleIn {
   role: string;
+}
+
+export interface QuantityIn {
+  quantity: number;
+}
+
+export interface ImportRowError {
+  row: number;
+  message: string;
+}
+
+export interface ImportPreview {
+  job_id: string;
+  file_name: string;
+  total_rows: number;
+  valid_rows: number;
+  to_add: number;
+  to_update: number;
+  to_mark_out: number;
+  new_categories: string[];
+  mark_out_names: string[];
+  errors: ImportRowError[];
+  error_count: number;
+}
+
+export interface ImportLog {
+  id: string;
+  file_name: string;
+  uploaded_by: string;
+  created_at: string;
+  added: number;
+  updated: number;
+  marked_out: number;
+  categories_created: string[];
+  skipped_rows: number;
 }

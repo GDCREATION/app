@@ -42,8 +42,9 @@ class ProductIn(BaseModel):
     uses: str = Field("", max_length=1000)
     pack_size: str = Field("", max_length=80)
     mrp: Optional[float] = Field(None, ge=0, le=1_000_000)
+    product_code: str = Field("", max_length=60)
+    quantity: int = Field(0, ge=0, le=1_000_000)
     rx_required: bool = False
-    in_stock: bool = True
     featured: bool = False
     popular: bool = False
     images: list[str] = Field(default_factory=list, max_length=8)
@@ -52,12 +53,13 @@ class ProductIn(BaseModel):
 class Product(ProductIn):
     id: str = Field(default_factory=_id)
     slug: str
+    in_stock: bool = False  # always derived on the server: quantity > 0
     created_at: datetime = Field(default_factory=_now)
     updated_at: datetime = Field(default_factory=_now)
 
 
-class AvailabilityIn(BaseModel):
-    in_stock: bool
+class QuantityIn(BaseModel):
+    quantity: int = Field(ge=0, le=1_000_000)
 
 
 # ---------- Enquiries ----------

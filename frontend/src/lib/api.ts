@@ -66,6 +66,20 @@ export async function apiUpload<T>(path: string, form: FormData): Promise<T> {
   return handle<T>(res);
 }
 
+/** Authenticated file download (e.g. the Excel template) — saves the response as `filename`. */
+export async function apiDownload(path: string, filename: string): Promise<void> {
+  const res = await fetch(`${BASE}${path}`, { headers: await authHeaders() });
+  if (!res.ok) throw new ApiError(res.status, await res.json().catch(() => null));
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 /** Human-readable message from an ApiError (FastAPI `detail` string or 422 list). */
 export function errorMessage(err: unknown, fallback = "Something went wrong. Please try again."): string {
   if (err instanceof ApiError) {

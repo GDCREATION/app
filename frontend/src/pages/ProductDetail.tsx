@@ -87,7 +87,7 @@ export default function ProductDetail() {
           <div className="flex flex-wrap items-center gap-2">
             <RxBadge rx={p.rx_required} />
             {p.subcategory && <span className="rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-semibold text-brand">{p.subcategory}</span>}
-            <span className={cn("rounded-md px-2 py-0.5 text-[11px] font-semibold", p.in_stock ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600")} data-testid="product-stock-status">{p.in_stock ? "In stock" : "Out of stock"}</span>
+            <span className={cn("rounded-md px-2 py-0.5 text-[11px] font-semibold", p.in_stock ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600")} data-testid="product-stock-status">{p.in_stock ? `${p.quantity} in stock` : "Out of stock"}</span>
           </div>
           <h1 className="mt-4 text-3xl font-extrabold text-navy sm:text-4xl" data-testid="product-name">{p.name}</h1>
           {p.generic_name && <p className="mt-2 text-lg text-slate-600" data-testid="product-generic-name">{p.generic_name}</p>}
@@ -114,7 +114,7 @@ export default function ProductDetail() {
                   <div className="flex h-12 items-center rounded-xl border border-slate-200">
                     <button onClick={() => setQty((q) => Math.max(1, q - 1))} className="grid h-full w-11 place-items-center hover:bg-slate-50" aria-label="Decrease quantity" data-testid="product-qty-decrease"><Minus className="size-4" /></button>
                     <span className="w-10 text-center font-semibold" data-testid="product-qty-value">{qty}</span>
-                    <button onClick={() => setQty((q) => Math.min(999, q + 1))} className="grid h-full w-11 place-items-center hover:bg-slate-50" aria-label="Increase quantity" data-testid="product-qty-increase"><Plus className="size-4" /></button>
+                    <button onClick={() => setQty((q) => Math.min(Math.max(1, Math.min(999, p.quantity)), q + 1))} className="grid h-full w-11 place-items-center hover:bg-slate-50" aria-label="Increase quantity" data-testid="product-qty-increase"><Plus className="size-4" /></button>
                   </div>
                   <button onClick={() => { add(p, qty); setQty(1); }} className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-brand font-semibold text-white transition-colors hover:bg-navy" data-testid="product-add-to-cart-button">
                     <ShoppingBag className="size-4" /> Add to Enquiry Cart

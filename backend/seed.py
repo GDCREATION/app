@@ -148,7 +148,8 @@ async def main() -> None:
         slug = slugify(name)
         p = Product(name=name, generic_name=generic, manufacturer=mfr, category_slug=cat, subcategory=sub,
                     pack_size=pack, mrp=mrp, rx_required=rx, featured=featured, popular=popular,
-                    images=[I[img]], description=desc, uses=uses, slug=slug)
+                    images=[I[img]], description=desc, uses=uses, slug=slug,
+                    quantity=25, in_stock=True)
         await db.products.update_one({"slug": slug}, {"$setOnInsert": p.model_dump()}, upsert=True)
     print("categories:", await db.categories.count_documents({}), "products:", await db.products.count_documents({}))
 

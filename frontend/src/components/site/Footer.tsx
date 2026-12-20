@@ -63,9 +63,9 @@ export function Footer() {
       <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-2 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8">
           <p>© {new Date().getFullYear()} {s.store_name}, Unnao. All rights reserved.</p>
-          <p>
-            Prescription medicines are dispensed only against a valid prescription. ·{" "}
-            <Link to="/admin" className="hover:text-slate-300" data-testid="footer-admin-link">Admin</Link>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span>Prescription medicines are dispensed only against a valid prescription.</span>
+            <Link to="/admin" className="rounded-full border border-white/20 px-3 py-1 font-semibold text-slate-200 transition-colors hover:bg-white/10" data-testid="footer-admin-link">Admin Login</Link>
           </p>
         </div>
       </div>

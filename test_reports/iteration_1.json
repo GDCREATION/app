@@ -1,0 +1,51 @@
+{
+  "iteration": 1,
+  "summary": "Customer case 'can't find the admin button' verified fixed: Admin Login link now visible in top bar (desktop+mobile), mobile menu, and footer; all paths correctly route to /admin -> Clerk /sign-in when signed out, and to the admin dashboard when signed in. All 5 acceptance criteria passed on browser checks.",
+  "passed": 5,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "Admin Login link visible in top bar on /, /products, /contact (desktop 1366px) and routes to /admin -> /sign-in",
+      "name": "admin-link-visible-desktop",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "top-bar-admin-link visible with text 'Admin Login' on /, /products, /contact at 1366px; click navigated to /sign-in and Clerk SignIn component ([data-clerk-component=SignIn]) rendered. Initial run hit transient 429s from the preview dev-server during goto-heavy navigation (infra rate limiting, not an app bug); switched to SPA link clicks and it passed consistently."
+    },
+    {
+      "criterion": "Admin Login visible on mobile (375px) top bar without horizontal overflow, showing only first phone number",
+      "name": "admin-link-visible-mobile-topbar",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "At 375px viewport, top-bar-admin-link visible; document.scrollWidth === 375 (no overflow); top bar shows only '+91 93050 86164' (single phone number) per screenshot."
+    },
+    {
+      "criterion": "Admin Login present in the mobile hamburger menu",
+      "name": "admin-link-in-mobile-menu",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "At 375px, tapping mobile-menu-button opened menu; mobile-menu-admin-link visible with text 'Admin Login'; tapping it closed the menu and navigated to /sign-in."
+    },
+    {
+      "criterion": "Admin Login present in the footer bottom bar",
+      "name": "admin-link-in-footer",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "footer-admin-link visible as pill button with text 'Admin Login' in footer bottom bar; click navigated to /sign-in with Clerk SignIn component rendered."
+    },
+    {
+      "criterion": "Signed-in admin reaches the dashboard via the top-bar Admin Login link",
+      "name": "admin-login-signed-in-reaches-dashboard",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Used fresh Clerk sign-in ticket for kms-admin+clerk_test@example.com (generated via tests/clerk_test_users.py), opened /sign-in?__clerk_ticket=..., waited for pathname to leave /sign-in, then from home page clicked top-bar-admin-link -> admin-page-title visible showing Overview dashboard ('Signed in as kms-admin+clerk_test@example.com', 39 total products, 6 categories)."
+    }
+  ],
+  "notes": [
+    "Matrix had 5 criteria, all UI-facing with no separate pure-API behavior to cover with a backend pytest file (the /admin -> /sign-in redirect and dashboard gating are exercised end-to-end via Clerk in the browser checks above).",
+    "First attempt at admin-link-visible-desktop hit transient HTTP 429s from the preview dev server when doing 3 consecutive full page.goto() navigations; reworked to use in-app SPA link clicks, which resolved it and passed on 2 subsequent reruns. Classified as flaky/infra, not an app bug.",
+    "No seeded data was modified; clerk_test_users.py only refreshes test-account tokens/tickets for the pre-existing kms-admin/kms-member test accounts named in the briefing — no new accounts created, nothing deleted."
+  ]
+}

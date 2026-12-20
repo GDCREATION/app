@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { ChevronDown, Clock, Menu, MapPin, Phone, Search, ShieldCheck, ShoppingBag, X } from "lucide-react";
+import { ChevronDown, Clock, LockKeyhole, Menu, MapPin, Phone, Search, ShieldCheck, ShoppingBag, X } from "lucide-react";
 import { Logo } from "@/components/site/Logo";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -109,7 +109,8 @@ export function Header() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
           <div className="flex items-center gap-5">
             <a href={telHref(s.phones[0] ?? "")} className="flex items-center gap-1.5 transition-colors hover:text-white" data-testid="top-bar-call-link">
-              <Phone className="size-3.5 text-sky-300" /> {s.phones.map(prettyPhone).join(" / ")}
+              <Phone className="size-3.5 text-sky-300" /> {prettyPhone(s.phones[0] ?? "")}
+              {s.phones.length > 1 && <span className="hidden sm:inline">/ {s.phones.slice(1).map(prettyPhone).join(" / ")}</span>}
             </a>
             <span className="hidden items-center gap-1.5 md:flex"><Clock className="size-3.5 text-sky-300" /> {s.hours}</span>
           </div>
@@ -117,6 +118,9 @@ export function Header() {
             <span className="flex items-center gap-1.5"><MapPin className="size-3.5 text-sky-300" /> Jawahar Nagar, Unnao</span>
             <span className="flex items-center gap-1.5"><ShieldCheck className="size-3.5 text-emerald-400" /> Licensed Pharmacy · DL {s.drug_licenses[0]}</span>
           </div>
+          <Link to="/admin" className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/20 px-3 py-1 font-semibold text-white transition-colors hover:bg-white/10 lg:-mr-1" data-testid="top-bar-admin-link">
+            <LockKeyhole className="size-3.5 text-sky-300" /> Admin Login
+          </Link>
         </div>
       </div>
 
@@ -222,6 +226,9 @@ export function Header() {
             <a href={telHref(s.phones[0] ?? "")} className="flex items-center justify-center gap-2 rounded-xl border py-3 font-semibold text-navy" data-testid="mobile-menu-call">
               <Phone className="size-4" /> Call {prettyPhone(s.phones[0] ?? "")}
             </a>
+            <Link to="/admin" onClick={() => setMobileOpen(false)} className="flex items-center justify-center gap-2 rounded-xl bg-navy py-3 font-semibold text-white" data-testid="mobile-menu-admin-link">
+              <LockKeyhole className="size-4" /> Admin Login
+            </Link>
           </div>
         </SheetContent>
       </Sheet>

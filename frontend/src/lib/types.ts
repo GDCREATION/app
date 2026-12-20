@@ -89,6 +89,10 @@ export interface AdminStats {
   enquiries_new: number;
   whatsapp_orders: number;
   recent_enquiries: Enquiry[];
+  low_stock_threshold: number;
+  low_stock_count: number;
+  /** In stock but fewer than low_stock_threshold left, lowest first (max 50) */
+  low_stock: Product[];
 }
 
 export interface UploadOut {

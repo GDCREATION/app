@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from lib.db import db
 from lib.roles import require_admin
 from lib.text import aware
-from models.catalog import AdminStats, Enquiry, EnquiryIn, EnquiryKind, EnquiryStatus, EnquiryUpdate
+from models.catalog import AdminStats, Enquiry, Product, EnquiryIn, EnquiryKind, EnquiryStatus, EnquiryUpdate
 
 router = APIRouter()
 
@@ -66,11 +66,16 @@ async def delete_enquiry(enquiry_id: str, _: dict = Depends(require_admin)):
         raise HTTPException(status_code=404, detail="Enquiry not found")
 
 
+LOW_STOCK_THRESHOLD = 5
+
+
 @router.get("/admin/stats", response_model=AdminStats)
 async def admin_stats(_: dict = Depends(require_admin)):
     products = await db.products.count_documents({})
     in_stock = await db.products.count_documents({"in_stock": True})
     recent = await db.enquiries.find({}, {"_id": 0}).sort("created_at", -1).limit(6).to_list(6)
+    low_q = {"quantity": {"$gt": 0, "$lt": LOW_STOCK_THRESHOLD}}
+    low = await db.products.find(low_q, {"_id": 0}).sort([("quantity", 1), ("name", 1)]).limit(50).to_list(50)
     return AdminStats(
         products=products,
         in_stock=in_stock,
@@ -81,4 +86,7 @@ async def admin_stats(_: dict = Depends(require_admin)):
         enquiries_new=await db.enquiries.count_documents({"status": "new"}),
         whatsapp_orders=await db.enquiries.count_documents({"channel": "whatsapp"}),
         recent_enquiries=[_enquiry(d) for d in recent],
+        low_stock_threshold=LOW_STOCK_THRESHOLD,
+        low_stock_count=await db.products.count_documents(low_q),
+        low_stock=[Product(**d) for d in low],
     )

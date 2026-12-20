@@ -38,3 +38,7 @@ Per-page title/description/canonical via useSeo; Pharmacy JSON-LD in index.html;
 - Website products not in the sheet → quantity 0 / out of stock (never deleted). Products referenced by an error row are protected from mark-out. Duplicate rows → error.
 - Plan is recomputed against the live catalogue at confirm time. Booleans accept Yes/No/Y/N/True/False/1/0.
 - Public: product cards + detail show "N in stock" / "Out of stock"; OTC out-of-stock can't be added to cart. Rx rules unchanged.
+
+## Low stock alerts
+- GET /api/admin/stats also returns low_stock_threshold (5, constant LOW_STOCK_THRESHOLD in routers/enquiries.py), low_stock_count, low_stock (Product[] with 0 < quantity < 5, lowest first, max 50).
+- Admin Overview shows a "Low stock — fewer than 5 left" panel with inline quantity input (QuantityCell); restocking to ≥5 removes the row. Out-of-stock (0) items are counted in the "Out of stock" KPI, not in this list.

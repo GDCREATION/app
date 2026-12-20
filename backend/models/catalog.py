@@ -108,6 +108,9 @@ class AdminStats(BaseModel):
     enquiries_new: int
     whatsapp_orders: int
     recent_enquiries: list[Enquiry]
+    low_stock_threshold: int
+    low_stock_count: int
+    low_stock: list["Product"]  # in stock but fewer than the threshold left, lowest first (max 50)
 
 
 # ---------- Uploads ----------

@@ -121,7 +121,7 @@ export function ProductsAdmin() {
   );
 }
 
-function QuantityCell({ product: p, compact }: { product: Product; compact?: boolean }) {
+export function QuantityCell({ product: p, compact }: { product: Product; compact?: boolean }) {
   const [value, setValue] = useState(String(p.quantity));
   const [prev, setPrev] = useState(p.quantity);
   if (prev !== p.quantity) { setPrev(p.quantity); setValue(String(p.quantity)); }

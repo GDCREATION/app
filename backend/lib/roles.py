@@ -39,7 +39,7 @@ async def move_retired_roles() -> None:  # Preview on restart, Live on the next 
 def _clerk_user(user_id: str) -> dict:  # one Clerk lookup on first sign-in, never per request
     r = requests.get(
         f"https://api.clerk.com/v1/users/{user_id}", timeout=10,
-        headers={"Authorization": f"Bearer {os.environ['CLERK_SECRET_KEY']}", "User-Agent": "emergent-app"},
+        headers={"Authorization": f"Bearer {os.environ['CLERK_SECRET_KEY']}", "User-Agent": "kumar-medical-store"},
     )
     r.raise_for_status()
     return r.json()

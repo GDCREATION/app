@@ -21,7 +21,7 @@ PASSWORD = "Kms-Test-pass-2026!"
 
 def bapi(path, body=None, method="POST"):
     req = urllib.request.Request("https://api.clerk.com/v1" + path, data=json.dumps(body).encode() if body is not None else None, method=method,
-                                 headers={"Authorization": "Bearer " + SK, "Content-Type": "application/json", "User-Agent": "emergent-test"})
+                                 headers={"Authorization": "Bearer " + SK, "Content-Type": "application/json", "User-Agent": "kumar-medical-store-test"})
     return json.load(urllib.request.urlopen(req))
 
 

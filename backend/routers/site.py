@@ -1,5 +1,6 @@
 """Store settings, image uploads, users/roles and the dynamic sitemap."""
 
+import os
 import uuid
 from datetime import datetime, timezone
 from xml.sax.saxutils import escape
@@ -116,8 +117,7 @@ STATIC_PATHS = ["/", "/products", "/about", "/home-delivery", "/contact", "/priv
 
 @router.get("/sitemap.xml")
 async def sitemap(request: Request):
-    host = (request.headers.get("x-forwarded-host") or request.headers.get("host", "")).split(",")[0].strip()
-    base = f"https://{host}"
+    base = (os.environ.get("SITE_URL") or str(request.base_url)).rstrip("/")
     paths = list(STATIC_PATHS)
     paths += [f"/category/{c['slug']}" for c in await db.categories.find({}, {"slug": 1}).to_list(200)]
     paths += [f"/product/{p['slug']}" for p in await db.products.find({}, {"slug": 1}).to_list(5000)]
